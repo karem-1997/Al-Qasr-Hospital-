@@ -7,46 +7,45 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #1a5276; --secondary: #2980b9; --success: #27ae60; --danger: #c0392b; --light: #f4f7f6; --accent: #f39c12; }
-        body { font-family: 'Tajawal', sans-serif; background-color: #d5d8dc; margin: 0; padding: 10px; padding-bottom: 80px; }
-        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); min-height: 90vh; position: relative; }
+        :root { --primary: #1a5276; --secondary: #2980b9; --success: #27ae60; --danger: #c0392b; --accent: #f39c12; --bg: #d5d8dc; }
+        body { font-family: 'Tajawal', sans-serif; background-color: var(--bg); margin: 0; padding: 10px; padding-bottom: 90px; direction: rtl; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); min-height: 85vh; }
         
-        header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+        header { text-align: center; margin-bottom: 20px; border-bottom: 3px solid var(--secondary); padding-bottom: 10px; }
         h1 { color: var(--primary); font-size: 1.3rem; margin: 0; }
 
         /* أيقونة فيسبوك العائمة */
-        .fb-float { position: fixed; bottom: 85px; left: 20px; background: #1877f2; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none; border: 2px solid #fff; }
-
-        .list-menu { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
-        .item-link { position: relative; background: var(--secondary); color: white; padding: 18px; text-align: center; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 1.1rem; transition: 0.3s; }
-        .btn-del-item { position: absolute; top: -5px; left: -5px; background: white; color: red; border: 1px solid red; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; display: none; font-weight: bold; z-index: 10; }
+        .fb-float { position: fixed; bottom: 85px; left: 20px; background: #1877f2; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none; border: 2px solid #fff; }
 
         /* لوحات التحكم */
         .admin-panel { display: none; background: #e8f6f3; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 2px dashed var(--success); }
-        input { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Tajawal'; width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+        input { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Tajawal'; width: 100%; box-sizing: border-box; margin-bottom: 10px; font-size: 1rem; }
         
-        button { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Tajawal'; }
-        .btn-save { background: var(--success); color: white; width: 100%; }
-        .btn-login { background: transparent; color: #999; margin-top: 30px; font-size: 0.7rem; width: 100%; border: none; text-decoration: underline; }
+        /* القوائم والأزرار */
+        .list-menu { display: flex; flex-direction: column; gap: 12px; }
+        .item-link { position: relative; background: var(--secondary); color: white; padding: 18px; text-align: center; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        .btn-del-item { position: absolute; top: -5px; left: -5px; background: white; color: red; border: 2px solid red; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; display: none; font-weight: bold; z-index: 20; }
 
-        /* عرض البيانات */
-        .data-card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 15px; margin-bottom: 15px; border-right: 6px solid var(--accent); position: relative; }
-        .data-row { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
-        .data-label { font-size: 0.75rem; color: #7f8c8d; }
-        .data-value { font-size: 1rem; color: var(--primary); font-weight: bold; }
-        .badge-price { display: inline-block; background: #eafaf1; color: var(--success); padding: 5px 15px; border-radius: 20px; font-weight: bold; border: 1px solid var(--success); margin: 5px 0; }
-        
+        /* كروت البيانات */
+        .data-card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 15px; margin-bottom: 15px; border-right: 6px solid var(--accent); position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .data-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+        .data-label { font-size: 0.8rem; color: #7f8c8d; font-weight: bold; }
+        .data-value { font-size: 1.05rem; color: var(--primary); font-weight: bold; }
+        .badge-price { display: inline-block; background: #eafaf1; color: var(--success); padding: 6px 15px; border-radius: 20px; font-weight: bold; border: 1px solid var(--success); margin: 5px 0; }
+
         /* أزرار التواصل */
-        .contact-box { display: flex; gap: 8px; margin-top: 10px; }
-        .c-btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .contact-box { display: flex; gap: 10px; margin-top: 12px; }
+        .c-btn { flex: 1; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .wa-btn { background: #25d366; } .fb-btn { background: #1877f2; }
 
-        /* التذييل للرجوع */
-        .footer-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; padding: 10px; border-top: 2px solid #ddd; display: flex; justify-content: center; z-index: 999; }
-        .btn-back-fixed { background: var(--primary); color: white; width: 90%; max-width: 450px; padding: 12px; border-radius: 10px; text-align: center; font-weight: bold; cursor: pointer; }
+        /* زر الرجوع السفلي */
+        .footer-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; padding: 12px; border-top: 2px solid #ddd; display: flex; justify-content: center; z-index: 999; }
+        .btn-back-main { background: var(--primary); color: white; width: 90%; max-width: 460px; padding: 14px; border-radius: 10px; text-align: center; font-weight: bold; cursor: pointer; border: none; font-size: 1rem; }
 
-        .screen { display: none; }
-        .active { display: block; }
+        .btn-admin-login { background: transparent; color: #aaa; margin-top: 40px; font-size: 0.75rem; width: 100%; border: none; text-decoration: underline; cursor: pointer; }
+
+        .screen { display: none; } .active { display: block; }
     </style>
 </head>
 <body>
@@ -56,233 +55,264 @@
         <h1>استعلامات مستشفى القصر العيني الفرنساوي</h1>
     </header>
 
-    <a id="h-fb-float" href="#" target="_blank" class="fb-float"><i class="fab fa-facebook-f"></i></a>
+    <a id="h-fb-link" href="#" target="_blank" class="fb-float"><i class="fab fa-facebook-f"></i></a>
 
     <div id="screen-main" class="screen active">
-        <div id="admin-main" class="admin-panel">
-            <input type="text" id="h-fb-url" placeholder="رابط فيسبوك المستشفى العام">
+        <div id="panel-main" class="admin-panel">
+            <input type="text" id="h-fb-input" placeholder="رابط فيسبوك المستشفى العام">
             <input type="text" id="new-cat-name" placeholder="إضافة تصنيف جديد">
-            <button class="btn-save" onclick="saveMainAdmin()">حفظ وتحديث</button>
+            <button onclick="saveMainSettings()" style="background:var(--success); color:white; width:100%; padding:10px; border-radius:8px;">حفظ التعديلات</button>
         </div>
-        <div class="list-menu" id="main-cats-list"></div>
-        <button class="btn-login" onclick="askAuth('main')">⚙️ الإدارة</button>
+        <div class="list-menu" id="cats-list"></div>
+        <button class="btn-admin-login" onclick="unlockAdmin()">⚙️ إدارة الموقع</button>
     </div>
 
     <div id="screen-depts" class="screen">
-        <h2 id="cat-title" style="text-align:center; color:var(--secondary); font-size: 1.1rem;"></h2>
-        <div id="admin-depts" class="admin-panel">
-            <input type="text" id="new-dept-name" placeholder="اسم القسم">
+        <h2 id="cat-title" style="text-align:center; color:var(--secondary);"></h2>
+        <div id="panel-depts" class="admin-panel">
+            <input type="text" id="dept-name" placeholder="اسم القسم الجديد">
             <input type="text" id="dept-wa" placeholder="رقم واتساب القسم">
             <input type="text" id="dept-fb" placeholder="رابط فيسبوك القسم">
-            <button class="btn-save" onclick="addNewDept()">إضافة القسم</button>
+            <button onclick="addDept()" style="background:var(--success); color:white; width:100%; padding:10px; border-radius:8px;">إضافة القسم</button>
         </div>
-        <div class="list-menu" id="dept-list"></div>
-        <button class="btn-login" onclick="askAuth('dept')">⚙️ الإدارة</button>
+        <div class="list-menu" id="depts-list"></div>
     </div>
 
-    <div id="screen-choice" class="screen">
-        <h2 id="choice-dept-title" style="text-align:center;"></h2>
-        <div id="dept-socials" class="contact-box"></div>
-        <div class="list-menu" style="margin-top:20px;">
+    <div id="screen-options" class="screen">
+        <h2 id="opt-dept-title" style="text-align:center;"></h2>
+        <div id="dept-contact-btns" class="contact-box"></div>
+        <div class="list-menu" style="margin-top:25px;">
             <div class="item-link" onclick="showScreen('screen-days')">📅 جدول مواعيد الدكاترة</div>
             <div class="item-link" style="background:var(--accent)" onclick="openServices()">💰 الخدمات والأسعار</div>
         </div>
     </div>
 
     <div id="screen-days" class="screen">
+        <h3 style="text-align:center;">اختر اليوم للمواعيد</h3>
         <div class="list-menu" id="days-list"></div>
     </div>
 
     <div id="screen-clinics" class="screen">
-        <h2 id="day-title" style="text-align:center; color:var(--accent);"></h2>
-        <div id="admin-clinics" class="admin-panel">
-            <input type="text" id="c-name" placeholder="العيادة">
-            <input type="text" id="c-doc" placeholder="الدكتور">
-            <input type="text" id="c-time" placeholder="الوقت">
+        <h3 id="clinic-day-title" style="text-align:center; color:var(--accent);"></h3>
+        <div id="panel-clinics" class="admin-panel">
+            <input type="text" id="c-name" placeholder="اسم العيادة">
+            <input type="text" id="c-doc" placeholder="اسم الدكتور">
+            <input type="text" id="c-time" placeholder="الموعد (مثلاً: 12 - 4 ظ)">
             <input type="number" id="c-price" placeholder="سعر الكشف">
             <input type="text" id="c-wa" placeholder="واتساب خاص (اختياري)">
-            <button class="btn-save" onclick="saveClinic()">حفظ</button>
+            <button onclick="saveClinic()" style="background:var(--success); color:white; width:100%; padding:10px; border-radius:8px;">حفظ البيانات</button>
         </div>
-        <div id="clinics-container"></div>
-        <button class="btn-login" onclick="askAuth('clinic')">⚙️ الإدارة</button>
+        <div id="clinics-list"></div>
     </div>
 
     <div id="screen-services" class="screen">
-        <h2 style="text-align:center;">💰 الخدمات والأسعار</h2>
-        <div id="admin-services" class="admin-panel">
+        <h3 style="text-align:center;">قائمة الخدمات والأسعار</h3>
+        <div id="panel-services" class="admin-panel">
             <input type="text" id="s-name" placeholder="اسم الخدمة">
             <input type="number" id="s-price" placeholder="السعر">
-            <button class="btn-save" onclick="saveService()">إضافة</button>
+            <button onclick="addService()" style="background:var(--success); color:white; width:100%; padding:10px; border-radius:8px;">إضافة الخدمة</button>
         </div>
-        <div id="services-container"></div>
-        <button class="btn-login" onclick="askAuth('service')">⚙️ الإدارة</button>
+        <div id="services-list"></div>
     </div>
 
-    <div class="footer-nav" id="footer" style="display:none;">
-        <div class="btn-back-fixed" id="back-logic">← رجوع</div>
+    <div class="footer-nav" id="master-footer" style="display:none;">
+        <button class="btn-back-main" id="back-btn">← العودة للخطوة السابقة</button>
     </div>
 </div>
 
 <script>
+    // الإعدادات الأساسية
     const KEY = "All";
     const DAYS = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
     
-    let db = JSON.parse(localStorage.getItem('french_db')) || { 
-        h_fb: "#", 
-        cats: ["العيادات الخارجية"], 
-        depts: {"العيادات الخارجية": []}, 
-        clinics: {}, 
-        services: {} 
+    // محرك البيانات المستقر
+    let state = JSON.parse(localStorage.getItem('FR_DB_FINAL')) || {
+        fb: "#",
+        cats: []
     };
     
-    let cur = { cat: "", dept: "", day: "", editIdx: -1 };
+    let cur = { cat: null, dept: null, day: null, editIdx: -1 };
     let isAdmin = false;
 
-    function save() { localStorage.setItem('french_db', JSON.stringify(db)); }
+    function saveAll() { localStorage.setItem('FR_DB_FINAL', JSON.stringify(state)); }
 
     function showScreen(id) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(id).classList.add('active');
-        const f = document.getElementById('footer');
-        const b = document.getElementById('back-logic');
-
-        if(id === 'screen-main') f.style.display = 'none';
-        else {
-            f.style.display = 'flex';
-            if(id==='screen-depts') b.onclick = () => showScreen('screen-main');
-            if(id==='screen-choice') b.onclick = () => showScreen('screen-depts');
-            if(id==='screen-days') b.onclick = () => showScreen('screen-choice');
-            if(id==='screen-clinics') b.onclick = () => showScreen('screen-days');
-            if(id==='screen-services') b.onclick = () => showScreen('screen-choice');
+        
+        const footer = document.getElementById('master-footer');
+        const back = document.getElementById('back-btn');
+        
+        if (id === 'screen-main') {
+            footer.style.display = 'none';
+        } else {
+            footer.style.display = 'flex';
+            if(id === 'screen-depts') back.onclick = () => showScreen('screen-main');
+            if(id === 'screen-options') back.onclick = () => showScreen('screen-depts');
+            if(id === 'screen-days') back.onclick = () => showScreen('screen-options');
+            if(id === 'screen-clinics') back.onclick = () => showScreen('screen-days');
+            if(id === 'screen-services') back.onclick = () => showScreen('screen-options');
         }
         window.scrollTo(0,0);
     }
 
-    function askAuth(type) {
-        if(prompt("كلمة السر:") === KEY) {
+    function unlockAdmin() {
+        if (prompt("أدخل كلمة السر (All):") === KEY) {
             isAdmin = true;
             document.querySelectorAll('.admin-panel').forEach(p => p.style.display = 'block');
-            document.querySelectorAll('.btn-del-item').forEach(btn => btn.style.display = 'block');
-            refreshUI();
+            document.querySelectorAll('.btn-del-item').forEach(b => b.style.display = 'block');
+            renderAll();
+            alert("تم تفعيل وضع الإدارة بنجاح");
         }
     }
 
-    function refreshUI() {
-        renderMainCats(); renderDepts(); renderClinics(); renderServices();
-        document.getElementById('h-fb-float').href = db.h_fb;
+    // --- نظام التصنيفات ---
+    function saveMainSettings() {
+        state.fb = document.getElementById('h-fb-input').value || state.fb;
+        let name = document.getElementById('new-cat-name').value;
+        if(name) {
+            state.cats.push({ name: name, depts: [] });
+            document.getElementById('new-cat-name').value = "";
+        }
+        saveAll(); renderAll();
     }
 
-    // إدارة التصنيفات
-    function renderMainCats() {
-        const div = document.getElementById('main-cats-list'); div.innerHTML = "";
-        db.cats.forEach((c, i) => {
+    function renderAll() {
+        renderCats();
+        document.getElementById('h-fb-link').href = state.fb;
+    }
+
+    function renderCats() {
+        const div = document.getElementById('cats-list'); div.innerHTML = "";
+        state.cats.forEach((c, i) => {
             div.innerHTML += `<div class="item-link">
-                <span onclick="selectCat('${c}')">${c}</span>
+                <span onclick="goToDepts(${i})">${c.name}</span>
                 <button class="btn-del-item" onclick="delCat(${i})" style="display:${isAdmin?'block':'none'}">X</button>
             </div>`;
         });
-        document.getElementById('h-fb-float').href = db.h_fb;
     }
-    function saveMainAdmin() {
-        db.h_fb = document.getElementById('h-fb-url').value || db.h_fb;
-        let n = document.getElementById('new-cat-name').value;
-        if(n) { db.cats.push(n); db.depts[n] = []; }
-        save(); refreshUI(); document.getElementById('new-cat-name').value="";
+    function delCat(i) { if(confirm("حذف التصنيف؟")){ state.cats.splice(i,1); saveAll(); renderCats(); } }
+    function goToDepts(i) {
+        cur.cat = state.cats[i];
+        document.getElementById('cat-title').innerText = cur.cat.name;
+        renderDepts();
+        showScreen('screen-depts');
     }
-    function selectCat(c) { cur.cat = c; document.getElementById('cat-title').innerText = c; renderDepts(); showScreen('screen-depts'); }
-    function delCat(i) { if(confirm("حذف؟")){ let c = db.cats.splice(i,1); delete db.depts[c]; save(); renderMainCats(); }}
 
-    // إدارة الأقسام
+    // --- نظام الأقسام ---
+    function addDept() {
+        let n = document.getElementById('dept-name').value;
+        if(n) {
+            cur.cat.depts.push({
+                name: n,
+                wa: document.getElementById('dept-wa').value,
+                fb: document.getElementById('dept-fb').value,
+                clinics: {},
+                services: []
+            });
+            saveAll(); renderDepts();
+            document.querySelectorAll('#panel-depts input').forEach(i=>i.value="");
+        }
+    }
     function renderDepts() {
-        const div = document.getElementById('dept-list'); div.innerHTML = "";
-        (db.depts[cur.cat] || []).forEach((d, i) => {
+        const div = document.getElementById('depts-list'); div.innerHTML = "";
+        cur.cat.depts.forEach((d, i) => {
             div.innerHTML += `<div class="item-link">
-                <span onclick="selectDept(${i})">${d.name}</span>
+                <span onclick="goToOptions(${i})">${d.name}</span>
                 <button class="btn-del-item" onclick="delDept(${i})" style="display:${isAdmin?'block':'none'}">X</button>
             </div>`;
         });
     }
-    function selectDept(i) {
-        let d = db.depts[cur.cat][i]; cur.dept = d.name;
-        document.getElementById('choice-dept-title').innerText = d.name;
-        let soc = document.getElementById('dept-socials'); soc.innerHTML = "";
-        if(d.wa) soc.innerHTML += `<a href="https://wa.me/${d.wa}" class="c-btn wa-btn"><i class="fab fa-whatsapp"></i> للتواصل واتساب</a>`;
-        if(d.fb) soc.innerHTML += `<a href="${d.fb}" class="c-btn fb-btn"><i class="fab fa-facebook-f"></i> فيسبوك القسم</a>`;
-        showScreen('screen-choice');
+    function delDept(i) { cur.cat.depts.splice(i,1); saveAll(); renderDepts(); }
+    function goToOptions(i) {
+        cur.dept = cur.cat.depts[i];
+        document.getElementById('opt-dept-title').innerText = cur.dept.name;
+        let soc = document.getElementById('dept-contact-btns'); soc.innerHTML = "";
+        if(cur.dept.wa) soc.innerHTML += `<a href="https://wa.me/${cur.dept.wa}" class="c-btn wa-btn"><i class="fab fa-whatsapp"></i> واتساب القسم</a>`;
+        if(cur.dept.fb) soc.innerHTML += `<a href="${cur.dept.fb}" class="c-btn fb-btn"><i class="fab fa-facebook-f"></i> فيسبوك القسم</a>`;
+        showScreen('screen-options');
     }
-    function addNewDept() {
-        let n = document.getElementById('new-dept-name').value;
-        if(n){
-            db.depts[cur.cat].push({name: n, wa: document.getElementById('dept-wa').value, fb: document.getElementById('dept-fb').value});
-            save(); renderDepts(); document.querySelectorAll('#admin-depts input').forEach(i=>i.value="");
-        }
-    }
-    function delDept(i) { db.depts[cur.cat].splice(i,1); save(); renderDepts(); }
 
-    // المواعيد
+    // --- نظام الأيام والمواعيد ---
     function renderDays() {
         const div = document.getElementById('days-list'); div.innerHTML = "";
         DAYS.forEach(day => {
-            div.innerHTML += `<div class="item-link" style="background:#5d6d7e" onclick="cur.day='${day}'; document.getElementById('day-title').innerText='${cur.dept} - ${day}'; renderClinics(); showScreen('screen-clinics');">${day}</div>`;
+            div.innerHTML += `<div class="item-link" style="background:#5d6d7e" onclick="goToClinics('${day}')">${day}</div>`;
         });
     }
+    function goToClinics(day) {
+        cur.day = day;
+        document.getElementById('clinic-day-title').innerText = cur.dept.name + " - يوم " + day;
+        renderClinics();
+        showScreen('screen-clinics');
+    }
+    function saveClinic() {
+        if(!cur.dept.clinics[cur.day]) cur.dept.clinics[cur.day] = [];
+        let obj = {
+            name: document.getElementById('c-name').value,
+            doc: document.getElementById('c-doc').value,
+            time: document.getElementById('c-time').value,
+            price: document.getElementById('c-price').value,
+            wa: document.getElementById('c-wa').value
+        };
+        if(cur.editIdx === -1) cur.dept.clinics[cur.day].push(obj);
+        else { cur.dept.clinics[cur.day][cur.editIdx] = obj; cur.editIdx = -1; }
+        saveAll(); renderClinics();
+        document.querySelectorAll('#panel-clinics input').forEach(i=>i.value="");
+    }
     function renderClinics() {
-        const div = document.getElementById('clinics-container'); div.innerHTML = "";
-        let path = cur.cat+"|"+cur.dept+"|"+cur.day;
-        (db.clinics[path] || []).forEach((c, i) => {
+        const div = document.getElementById('clinics-list'); div.innerHTML = "";
+        let list = cur.dept.clinics[cur.day] || [];
+        list.forEach((c, i) => {
             div.innerHTML += `
             <div class="data-card">
                 <div class="data-row"><span class="data-label">العيادة:</span><span class="data-value">${c.name}</span></div>
                 <div class="data-row"><span class="data-label">الدكتور:</span><span class="data-value">د. ${c.doc}</span></div>
                 <div class="data-row"><span class="data-label">الموعد:</span><span class="data-value">${c.time}</span></div>
                 <div class="badge-price">${c.price} ج.م</div>
-                <div class="contact-box">
-                    ${c.wa ? `<a href="https://wa.me/${c.wa}" class="c-btn wa-btn"><i class="fab fa-whatsapp"></i> واتساب العيادة</a>` : ''}
-                </div>
+                ${c.wa ? `<a href="https://wa.me/${c.wa}" class="c-btn wa-btn" style="margin-top:5px;"><i class="fab fa-whatsapp"></i> واتساب العيادة</a>` : ''}
                 <div style="display:${isAdmin?'flex':'none'}; gap:10px; margin-top:10px;">
-                    <button style="background:orange; color:white; flex:1; border-radius:5px;" onclick="editC(${i})">تعديل</button>
-                    <button style="background:red; color:white; flex:1; border-radius:5px;" onclick="delC(${i})">حذف</button>
+                    <button onclick="editC(${i})" style="flex:1; background:orange; color:white; border-radius:5px; border:none; padding:8px;">تعديل</button>
+                    <button onclick="delC(${i})" style="flex:1; background:red; color:white; border-radius:5px; border:none; padding:8px;">حذف</button>
                 </div>
             </div>`;
         });
     }
-    function saveClinic() {
-        let path = cur.cat+"|"+cur.dept+"|"+cur.day;
-        let obj = {name: document.getElementById('c-name').value, doc: document.getElementById('c-doc').value, time: document.getElementById('c-time').value, price: document.getElementById('c-price').value, wa: document.getElementById('c-wa').value};
-        if(!db.clinics[path]) db.clinics[path] = [];
-        if(cur.editIdx === -1) db.clinics[path].push(obj); else { db.clinics[path][cur.editIdx] = obj; cur.editIdx = -1; }
-        save(); renderClinics(); document.querySelectorAll('#admin-clinics input').forEach(i=>i.value="");
-    }
-    function delC(i) { db.clinics[cur.cat+"|"+cur.dept+"|"+cur.day].splice(i,1); save(); renderClinics(); }
+    function delC(i) { cur.dept.clinics[cur.day].splice(i,1); saveAll(); renderClinics(); }
     function editC(i) {
-        let c = db.clinics[cur.cat+"|"+cur.dept+"|"+cur.day][i];
-        document.getElementById('c-name').value=c.name; document.getElementById('c-doc').value=c.doc; document.getElementById('c-time').value=c.time; document.getElementById('c-price').value=c.price; document.getElementById('c-wa').value=c.wa;
-        cur.editIdx = i; window.scrollTo(0,0);
+        let c = cur.dept.clinics[cur.day][i];
+        document.getElementById('c-name').value=c.name; document.getElementById('c-doc').value=c.doc;
+        document.getElementById('c-time').value=c.time; document.getElementById('c-price').value=c.price;
+        document.getElementById('c-wa').value=c.wa; cur.editIdx = i; window.scrollTo(0,0);
     }
 
-    // الخدمات
-    function openServices() { showScreen('screen-services'); renderServices(); }
+    // --- نظام الخدمات ---
+    function openServices() { renderServices(); showScreen('screen-services'); }
+    function addService() {
+        let n = document.getElementById('s-name').value;
+        let p = document.getElementById('s-price').value;
+        if(n && p) {
+            cur.dept.services.push({ name: n, price: p });
+            saveAll(); renderServices();
+            document.getElementById('s-name').value=""; document.getElementById('s-price').value="";
+        }
+    }
     function renderServices() {
-        const div = document.getElementById('services-container'); div.innerHTML = "";
-        let path = cur.cat+"|"+cur.dept;
-        (db.services[path] || []).forEach((s, i) => {
+        const div = document.getElementById('services-list'); div.innerHTML = "";
+        cur.dept.services.forEach((s, i) => {
             div.innerHTML += `
             <div class="data-card">
-                <div class="data-row"><span class="data-label">اسم الخدمة:</span><span class="data-value">${s.name}</span></div>
+                <div class="data-row"><span class="data-label">الخدمة:</span><span class="data-value">${s.name}</span></div>
                 <div class="badge-price">${s.price} ج.م</div>
-                <button style="display:${isAdmin?'block':'none'}; background:red; color:white; width:100%; border-radius:5px; margin-top:10px;" onclick="delS(${i})">حذف</button>
+                <button class="btn-del-item" onclick="delS(${i})" style="display:${isAdmin?'block':'none'}">X</button>
             </div>`;
         });
     }
-    function saveService() {
-        let path = cur.cat+"|"+cur.dept;
-        if(!db.services[path]) db.services[path] = [];
-        db.services[path].push({name: document.getElementById('s-name').value, price: document.getElementById('s-price').value});
-        save(); renderServices(); document.getElementById('s-name').value=""; document.getElementById('s-price').value="";
-    }
-    function delS(i) { db.services[cur.cat+"|"+cur.dept].splice(i,1); save(); renderServices(); }
+    function delS(i) { cur.dept.services.splice(i,1); saveAll(); renderServices(); }
 
-    refreshUI(); renderDays();
+    // تشغيل التطبيق
+    renderAll();
+    renderDays();
 </script>
 </body>
 </html>
