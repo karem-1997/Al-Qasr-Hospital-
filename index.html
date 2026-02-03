@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استعلامات مستشفى القصر العيني الفرنساوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a5276; --secondary: #2980b9; --success: #27ae60; --danger: #c0392b; --light: #f4f7f6; --accent: #f39c12; }
+        body { font-family: 'Tajawal', sans-serif; background-color: #d5d8dc; margin: 0; padding: 10px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        
+        header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+        h1 { color: var(--primary); font-size: 1.4rem; margin: 0; }
+
+        .list-menu { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .item-link { position: relative; background: var(--secondary); color: white; padding: 20px; text-align: center; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 1.1rem; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .item-link:hover { background: var(--primary); transform: translateY(-2px); }
+        
+        .btn-del-item { position: absolute; top: 5px; left: 5px; background: var(--danger); color: white; border: none; border-radius: 5px; padding: 3px 8px; font-size: 0.7rem; cursor: pointer; display: none; }
+
+        .admin-panel { display: none; background: #e8f6f3; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 2px dashed var(--success); }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Tajawal'; font-size: 1rem; width: 100%; box-sizing: border-box; }
+        
+        button { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Tajawal'; }
+        .btn-back { background: var(--primary); color: white; width: 100%; margin-bottom: 15px; }
+        .btn-save { background: var(--success); color: white; }
+        .btn-login { background: #eee; color: #555; margin-top: 40px; font-size: 0.8rem; width: 100%; border: 1px solid #ccc; }
+
+        .clinic-card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 15px; margin-bottom: 12px; border-right: 6px solid var(--accent); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .clinic-name { color: var(--primary); font-size: 1.2rem; font-weight: bold; }
+        .clinic-detail { font-size: 1rem; color: #333; margin: 5px 0; }
+        .extra-info { background: #fff9e6; padding: 8px; border-radius: 5px; border-right: 3px solid var(--accent); font-size: 0.95rem; margin-top: 8px; color: #555; }
+        .price-badge { background: var(--light); color: var(--success); padding: 2px 8px; border-radius: 5px; font-weight: bold; font-size: 0.9rem; }
+        
+        .admin-btns { display: none; margin-top: 10px; gap: 10px; border-top: 1px solid #eee; padding-top: 10px; }
+        .btn-edit { background: var(--accent); color: white; flex: 1; }
+        .btn-del { background: var(--danger); color: white; flex: 1; }
+
+        .screen { display: none; }
+        .active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="h-title">استعلامات مستشفى القصر العيني الفرنساوي</h1>
+        <p style="font-size: 0.8rem; color: #666;">دليل المواعيد والخدمات الطبية</p>
+    </header>
+
+    <div id="screen-main" class="screen active">
+        <div id="admin-main" class="admin-panel">
+            <h3 style="margin-top:0; font-size:1rem;">⚙️ إدارة التصنيفات الرئيسية</h3>
+            <input type="text" id="new-cat-name" placeholder="إضافة تصنيف (مثلاً: العيادات الخارجية)">
+            <button class="btn-save" onclick="addNewCategory()" style="width:100%; margin-top:5px;">إضافة تصنيف</button>
+        </div>
+        <div class="list-menu" id="main-cats-list"></div>
+        <button class="btn-login" onclick="askAuth('main')">إدارة التصنيفات الرئيسية</button>
+    </div>
+
+    <div id="screen-depts" class="screen">
+        <button class="btn-back" onclick="showScreen('screen-main')">← العودة للرئيسية</button>
+        <h2 id="current-cat-title" style="text-align:center; color:var(--secondary);"></h2>
+        <div id="admin-depts" class="admin-panel">
+            <h3 style="margin-top:0; font-size:1rem;">⚙️ إدارة أقسام التصنيف</h3>
+            <input type="text" id="new-dept-name" placeholder="إضافة قسم (مثلاً: الباطنة)">
+            <button class="btn-save" onclick="addNewDept()" style="width:100%; margin-top:5px;">إضافة القسم</button>
+        </div>
+        <div class="list-menu" id="dept-list"></div>
+        <button class="btn-login" onclick="askAuth('dept')">إدارة الأقسام</button>
+    </div>
+
+    <div id="screen-days" class="screen">
+        <button class="btn-back" onclick="showScreen('screen-depts')">← العودة للأقسام</button>
+        <h2 id="selected-dept-name" style="text-align:center; color:var(--secondary);"></h2>
+        <div class="list-menu" id="days-list"></div>
+    </div>
+
+    <div id="screen-clinics" class="screen">
+        <button class="btn-back" onclick="showScreen('screen-days')">← العودة للأيام</button>
+        <h2 id="selected-day-name" style="text-align:center; color:var(--accent);"></h2>
+        <div id="admin-clinics" class="admin-panel">
+            <div class="form-group">
+                <input type="text" id="c-name" placeholder="اسم العيادة">
+                <input type="text" id="c-doc" placeholder="اسم الدكتور">
+                <input type="text" id="c-time" placeholder="الوقت">
+                <input type="number" id="c-price" placeholder="السعر">
+                <textarea id="c-extra" placeholder="تفاصيل إضافية (مثلاً: خلع، حشو، ملاحظات...)" rows="2"></textarea>
+                <button class="btn-save" onclick="saveClinic()">حفظ البيانات</button>
+            </div>
+        </div>
+        <div id="clinics-container"></div>
+        <button class="btn-login" onclick="askAuth('clinic')">إدارة عيادات هذا اليوم</button>
+    </div>
+</div>
+
+<script>
+    const KEY = "All";
+    const DAYS = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+    
+    let isMainAdmin = false, isDeptAdmin = false, isClinicAdmin = false;
+    let curCat = "", curDept = "", curDay = "", editIdx = -1;
+
+    let categories = JSON.parse(localStorage.getItem('h_cats')) || ["العيادات الخارجية", "عيادات الأسنان"];
+    let deptsMap = JSON.parse(localStorage.getItem('h_depts')) || {
+        "العيادات الخارجية": ["قسم الباطنة", "قسم العظام", "قسم الجراحة"],
+        "عيادات الأسنان": ["جراحة الفك", "التقويم"]
+    };
+    let db = JSON.parse(localStorage.getItem('h_clinics')) || {};
+
+    function init() { renderMainCats(); renderDays(); }
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'screen-main') { isMainAdmin = false; document.getElementById('admin-main').style.display='none'; renderMainCats(); }
+        if(id === 'screen-depts') { isDeptAdmin = false; document.getElementById('admin-depts').style.display='none'; renderDepts(); }
+        if(id === 'screen-clinics') { isClinicAdmin = false; document.getElementById('admin-clinics').style.display='none'; renderClinics(); }
+    }
+
+    function askAuth(type) {
+        if(prompt("كلمة المرور:") === KEY) {
+            if(type === 'main') { isMainAdmin = true; document.getElementById('admin-main').style.display='block'; renderMainCats(); }
+            else if(type === 'dept') { isDeptAdmin = true; document.getElementById('admin-depts').style.display='block'; renderDepts(); }
+            else { isClinicAdmin = true; document.getElementById('admin-clinics').style.display='block'; renderClinics(); }
+        } else { alert("كلمة المرور غير صحيحة"); }
+    }
+
+    function renderMainCats() {
+        const div = document.getElementById('main-cats-list'); div.innerHTML = "";
+        categories.forEach(c => {
+            let b = document.createElement('div'); b.className = 'item-link';
+            b.innerHTML = `<span onclick="selectCat('${c}')">${c}</span><button class="btn-del-item" onclick="deleteCat('${c}')">حذف</button>`;
+            div.appendChild(b);
+        });
+        document.querySelectorAll('#main-cats-list .btn-del-item').forEach(btn => btn.style.display = isMainAdmin ? 'block' : 'none');
+    }
+
+    function selectCat(c) { curCat = c; document.getElementById('current-cat-title').innerText = c; showScreen('screen-depts'); }
+
+    function addNewCategory() {
+        let n = document.getElementById('new-cat-name').value.trim();
+        if(n) { categories.push(n); deptsMap[n] = []; saveAll(); renderMainCats(); document.getElementById('new-cat-name').value = ""; }
+    }
+
+    function deleteCat(c) {
+        if(confirm(`حذف تصنيف ${c} بالكامل؟`)) { categories = categories.filter(i => i !== c); delete deptsMap[c]; saveAll(); renderMainCats(); }
+    }
+
+    function renderDepts() {
+        const div = document.getElementById('dept-list'); div.innerHTML = "";
+        let list = deptsMap[curCat] || [];
+        list.forEach(d => {
+            let b = document.createElement('div'); b.className = 'item-link';
+            b.innerHTML = `<span onclick="selectDept('${d}')">${d}</span><button class="btn-del-item" onclick="deleteDept('${d}')">حذف</button>`;
+            div.appendChild(b);
+        });
+        document.querySelectorAll('#dept-list .btn-del-item').forEach(btn => btn.style.display = isDeptAdmin ? 'block' : 'none');
+    }
+
+    function selectDept(d) { curDept = d; document.getElementById('selected-dept-name').innerText = d; showScreen('screen-days'); }
+
+    function addNewDept() {
+        let n = document.getElementById('new-dept-name').value.trim();
+        if(n) { deptsMap[curCat].push(n); saveAll(); renderDepts(); document.getElementById('new-dept-name').value = ""; }
+    }
+
+    function deleteDept(d) {
+        if(confirm(`حذف قسم ${d}؟`)) { deptsMap[curCat] = deptsMap[curCat].filter(i => i !== d); saveAll(); renderDepts(); }
+    }
+
+    function renderDays() {
+        const div = document.getElementById('days-list'); div.innerHTML = "";
+        DAYS.forEach(day => {
+            let b = document.createElement('div'); b.className = 'item-link'; b.style.background = "#5d6d7e"; b.innerText = day;
+            b.onclick = () => { curDay = day; document.getElementById('selected-day-name').innerText = curDept + " - " + day; showScreen('screen-clinics'); renderClinics(); };
+            div.appendChild(b);
+        });
+    }
+
+    function saveClinic() {
+        let c = { 
+            name: document.getElementById('c-name').value, 
+            doc: document.getElementById('c-doc').value, 
+            time: document.getElementById('c-time').value, 
+            price: document.getElementById('c-price').value,
+            extra: document.getElementById('c-extra').value 
+        };
+        if(!c.name) return alert("يرجى كتابة اسم العيادة");
+        let path = curCat + "|" + curDept + "|" + curDay;
+        if(!db[path]) db[path] = [];
+        if(editIdx === -1) db[path].push(c); else { db[path][editIdx] = c; editIdx = -1; }
+        saveAll(); renderClinics();
+        document.querySelectorAll('#admin-clinics input, #admin-clinics textarea').forEach(i => i.value="");
+    }
+
+    function renderClinics() {
+        const div = document.getElementById('clinics-container'); div.innerHTML = "";
+        let path = curCat + "|" + curDept + "|" + curDay;
+        let list = db[path] || [];
+        list.forEach((item, idx) => {
+            div.innerHTML += `<div class="clinic-card">
+                <div class="clinic-name">${item.name}</div>
+                <div class="clinic-detail">👨‍⚕️ د: ${item.doc || '-'}</div>
+                <div class="clinic-detail">⏰ الموعد: ${item.time || '-'}</div>
+                <div class="price-badge">${item.price ? item.price + ' ج.م' : 'مجاني'}</div>
+                ${item.extra ? `<div class="extra-info">ℹ️ ${item.extra}</div>` : ''}
+                <div class="admin-btns" style="display:${isClinicAdmin ? 'flex' : 'none'}">
+                    <button class="btn-edit" onclick="startEdit(${idx})">تعديل</button>
+                    <button class="btn-del" onclick="deleteClinic(${idx})">حذف</button>
+                </div>
+            </div>`;
+        });
+    }
+
+    function startEdit(idx) {
+        let path = curCat + "|" + curDept + "|" + curDay;
+        let item = db[path][idx];
+        document.getElementById('c-name').value = item.name;
+        document.getElementById('c-doc').value = item.doc;
+        document.getElementById('c-time').value = item.time;
+        document.getElementById('c-price').value = item.price;
+        document.getElementById('c-extra').value = item.extra || "";
+        editIdx = idx; window.scrollTo(0,0);
+    }
+
+    function deleteClinic(idx) {
+        if(confirm("حذف الموعد؟")) { let path = curCat + "|" + curDept + "|" + curDay; db[path].splice(idx, 1); saveAll(); renderClinics(); }
+    }
+
+    function saveAll() {
+        localStorage.setItem('h_cats', JSON.stringify(categories));
+        localStorage.setItem('h_depts', JSON.stringify(deptsMap));
+        localStorage.setItem('h_clinics', JSON.stringify(db));
+    }
+
+    init();
+</script>
+</body>
+</html>
+
